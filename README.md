@@ -127,8 +127,6 @@ powershell -ExecutionPolicy Bypass -File scripts/run.ps1
 
 ## Screenshots
 
-These screenshots live under `pgn/`. Filenames contain spaces, so they are encoded with `%20`:
-
 ![Login](pgn/Captura%20desde%202026-04-27%2011-19-40.png)
 
 ![Main Menu](pgn/Captura%20desde%202026-04-27%2011-20-13.png)
