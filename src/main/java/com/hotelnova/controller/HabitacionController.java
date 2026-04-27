@@ -33,7 +33,7 @@ public class HabitacionController {
         while (true) {
             String seleccion = (String) JOptionPane.showInputDialog(
                     null,
-                    "🛏 Módulo de Habitaciones",
+                    "Módulo de Habitaciones",
                     "HotelNova - Habitaciones",
                     JOptionPane.PLAIN_MESSAGE,
                     null, opciones, opciones[0]);
@@ -77,7 +77,7 @@ public class HabitacionController {
 
             if (numero.isEmpty()) {
                 JOptionPane.showMessageDialog(null,
-                        "⚠️ El número de habitación es obligatorio.",
+                        "El número de habitación es obligatorio.",
                         "Validación", JOptionPane.WARNING_MESSAGE);
                 return;
             }
@@ -86,21 +86,21 @@ public class HabitacionController {
             service.registrarHabitacion(h);
 
             JOptionPane.showMessageDialog(null,
-                    "✅ Habitación " + numero + " registrada exitosamente (ID: " + h.getId() + ")",
+                    "Habitación " + numero + " registrada exitosamente (ID: " + h.getId() + ")",
                     "Éxito", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (HabitacionDuplicadaException e) {
             logger.error("HabitacionController.registrar", e.getMessage());
             JOptionPane.showMessageDialog(null,
-                    "❌ " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    "Error " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null,
-                    "❌ Capacidad y precio deben ser números válidos.",
+                    "Capacidad y precio deben ser números válidos.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         } catch (HotelNovaException e) {
             logger.error("HabitacionController.registrar", e.getMessage());
             JOptionPane.showMessageDialog(null,
-                    "❌ " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    "Error " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -115,7 +115,7 @@ public class HabitacionController {
 
             if (optH.isEmpty()) {
                 JOptionPane.showMessageDialog(null,
-                        "❌ No se encontró habitación con ID: " + id,
+                        "No se encontró habitación con ID: " + id,
                         "No encontrado", JOptionPane.WARNING_MESSAGE);
                 return;
             }
@@ -148,16 +148,16 @@ public class HabitacionController {
 
             if (service.actualizarHabitacion(h)) {
                 JOptionPane.showMessageDialog(null,
-                        "✅ Habitación actualizada correctamente.",
+                        "Habitación actualizada correctamente.",
                         "Éxito", JOptionPane.INFORMATION_MESSAGE);
             }
         } catch (HotelNovaException e) {
             logger.error("HabitacionController.editar", e.getMessage());
             JOptionPane.showMessageDialog(null,
-                    "❌ " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    "Error " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         } catch (NumberFormatException e) {
             JOptionPane.showMessageDialog(null,
-                    "❌ Valores numéricos inválidos.",
+                    "Valores numéricos inválidos.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -167,7 +167,7 @@ public class HabitacionController {
         String tabla = TableHelper.habitacionesTabla(lista);
         JOptionPane.showMessageDialog(null,
                 new JTextArea(tabla),
-                "📋 Listado de Habitaciones (" + lista.size() + " registros)",
+                "Listado de Habitaciones (" + lista.size() + " registros)",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -181,7 +181,7 @@ public class HabitacionController {
         List<Habitacion> lista = service.filtrarPorTipo(TipoHabitacion.valueOf(seleccion));
         JOptionPane.showMessageDialog(null,
                 new JTextArea(TableHelper.habitacionesTabla(lista)),
-                "🔍 Habitaciones tipo " + seleccion,
+                "Habitaciones tipo " + seleccion,
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -196,7 +196,7 @@ public class HabitacionController {
                 EstadoHabitacion.valueOf(seleccion));
         JOptionPane.showMessageDialog(null,
                 new JTextArea(TableHelper.habitacionesTabla(lista)),
-                "🔍 Habitaciones " + seleccion,
+                "Habitaciones " + seleccion,
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -211,7 +211,7 @@ public class HabitacionController {
 
             if (optH.isEmpty()) {
                 JOptionPane.showMessageDialog(null,
-                        "❌ Habitación no encontrada.",
+                        "Habitación no encontrada.",
                         "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -221,11 +221,11 @@ public class HabitacionController {
             service.toggleActiva(id, nuevaActiva);
 
             JOptionPane.showMessageDialog(null,
-                    "✅ Habitación " + h.getNumero() + " ahora está " +
+                    "Habitación " + h.getNumero() + " ahora está " +
                     (nuevaActiva ? "[ACTIVA]" : "[INACTIVA]"),
                     "Actualizado", JOptionPane.INFORMATION_MESSAGE);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }

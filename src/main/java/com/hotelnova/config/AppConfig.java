@@ -10,25 +10,46 @@ public class AppConfig {
     private static AppConfig instance;
 
     private AppConfig() {
+        // Load config.properties from classpath if present.
+        // For public repos, secrets should be provided via environment variables.
         try (InputStream is = getClass()
                 .getClassLoader()
                 .getResourceAsStream("config.properties")) {
-
-            if (is == null) {
-                throw new RuntimeException(
-                    "No se encontró config.properties en resources/");
+            if (is != null) {
+                props.load(is);
             }
-            props.load(is);
-            validarPropiedadesRequeridas();
-
         } catch (IOException e) {
             throw new RuntimeException(
                 "Error al cargar config.properties: " + e.getMessage(), e);
         }
+
+        aplicarOverridesDesdeEnv();
+        validarPropiedadesRequeridas();
+    }
+
+    private void aplicarOverridesDesdeEnv() {
+        // Database
+        setIfEnvPresent("db.url", "HOTELNOVA_DB_URL");
+        setIfEnvPresent("db.user", "HOTELNOVA_DB_USER");
+        setIfEnvPresent("db.password", "HOTELNOVA_DB_PASSWORD");
+
+        // Business params / paths (optional)
+        setIfEnvPresent("horaCheckIn", "HOTELNOVA_HORA_CHECKIN");
+        setIfEnvPresent("horaCheckOut", "HOTELNOVA_HORA_CHECKOUT");
+        setIfEnvPresent("iva", "HOTELNOVA_IVA");
+        setIfEnvPresent("export.dir", "HOTELNOVA_EXPORT_DIR");
+        setIfEnvPresent("log.file", "HOTELNOVA_LOG_FILE");
+    }
+
+    private void setIfEnvPresent(String propertyKey, String envKey) {
+        String value = System.getenv(envKey);
+        if (value != null && !value.isBlank()) {
+            props.setProperty(propertyKey, value);
+        }
     }
 
     private void validarPropiedadesRequeridas() {
-        String[] requeridas = {"db.url", "db.user", "db.password", "iva"};
+        String[] requeridas = {"db.url", "db.user", "db.password"};
         for (String key : requeridas) {
             if (props.getProperty(key) == null || props.getProperty(key).isBlank()) {
                 throw new RuntimeException(

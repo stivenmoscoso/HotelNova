@@ -40,7 +40,7 @@ public class ReservaDAOImpl implements ReservaDAO {
 
     @Override
     public Reserva save(Reserva reserva, Connection conn) throws SQLException {
-        // ✅ RETURNING id — idioma PostgreSQL
+        // RETURNING id — PostgreSQL
         String sql = """
                 INSERT INTO reservas
                     (habitacion_id, huesped_id, fecha_checkin, fecha_checkout, estado)

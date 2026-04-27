@@ -27,7 +27,7 @@ public class HuespedController {
 
         while (true) {
             String sel = (String) JOptionPane.showInputDialog(null,
-                    "👤 Módulo de Huéspedes", "HotelNova - Huéspedes",
+                    "Módulo de Huéspedes", "HotelNova - Huéspedes",
                     JOptionPane.PLAIN_MESSAGE, null, opciones, opciones[0]);
 
             if (sel == null || sel.startsWith("0")) break;
@@ -72,13 +72,13 @@ public class HuespedController {
 
             service.registrarHuesped(h);
             JOptionPane.showMessageDialog(null,
-                    "✅ Huésped registrado exitosamente (ID: " + h.getId() + ")",
+                    "Huésped registrado exitosamente (ID: " + h.getId() + ")",
                     "Éxito", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (HotelNovaException e) {
             logger.error("HuespedController.registrar", e.getMessage());
             JOptionPane.showMessageDialog(null,
-                    "❌ " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    "" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -92,7 +92,7 @@ public class HuespedController {
             Optional<Huesped> opt = service.buscarPorId(id);
 
             if (opt.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "❌ Huésped no encontrado.",
+                JOptionPane.showMessageDialog(null, "Huésped no encontrado.",
                         "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -123,11 +123,11 @@ public class HuespedController {
             h.setDocumento(docField.getText().trim());
 
             if (service.actualizarHuesped(h)) {
-                JOptionPane.showMessageDialog(null, "✅ Huésped actualizado.",
+                JOptionPane.showMessageDialog(null, "Huésped actualizado.",
                         "Éxito", JOptionPane.INFORMATION_MESSAGE);
             }
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -136,7 +136,7 @@ public class HuespedController {
         List<Huesped> lista = service.listarTodos();
         JOptionPane.showMessageDialog(null,
                 new JTextArea(TableHelper.huespedesTabla(lista)),
-                "📋 Todos los Huéspedes",
+                "Todos los Huéspedes",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -144,7 +144,7 @@ public class HuespedController {
         List<Huesped> lista = service.listarActivos();
         JOptionPane.showMessageDialog(null,
                 new JTextArea(TableHelper.huespedesTabla(lista)),
-                "📋 Huéspedes Activos",
+                "Huéspedes Activos",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -158,7 +158,7 @@ public class HuespedController {
             Optional<Huesped> opt = service.buscarPorId(id);
 
             if (opt.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "❌ Huésped no encontrado.",
+                JOptionPane.showMessageDialog(null, "Huésped no encontrado.",
                         "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -168,11 +168,11 @@ public class HuespedController {
             service.toggleActivo(id, nuevo);
 
             JOptionPane.showMessageDialog(null,
-                    "✅ " + h.getNombreCompleto() + " ahora está " +
+                    "Correcto" + h.getNombreCompleto() + " ahora está " +
                     (nuevo ? "[ACTIVO]" : "[INACTIVO]"),
                     "Actualizado", JOptionPane.INFORMATION_MESSAGE);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }

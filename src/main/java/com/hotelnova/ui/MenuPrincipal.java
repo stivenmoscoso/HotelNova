@@ -27,18 +27,18 @@ public class MenuPrincipal {
 
     public void mostrar() {
         String[] opciones = {
-            "1. 🛏 Habitaciones",
-            "2. 👤 Huéspedes",
-            "3. 📅 Reservas",
-            "4. 🔑 Usuarios",
-            "5. 📤 Exportaciones",
-            "0. 🚪 Cerrar sesión"
+            "1. Habitaciones",
+            "2. Huéspedes",
+            "3. Reservas",
+            "4. Usuarios",
+            "5. Exportaciones",
+            "0. Cerrar sesión"
         };
 
         while (true) {
             String sel = (String) JOptionPane.showInputDialog(
                     null,
-                    "=== 🏨 HotelNova ===\n" +
+                    "=== HotelNova by Stiven Moscoso ===\n" +
                     "Usuario: " + usuarioActual.getUsername() +
                     " | Rol: " + usuarioActual.getRol(),
                     "Menú Principal",
@@ -76,7 +76,7 @@ public class MenuPrincipal {
         };
 
         String sel = (String) JOptionPane.showInputDialog(null,
-                "📤 Módulo de Exportaciones",
+                "Módulo de Exportaciones",
                 "HotelNova - Exportar",
                 JOptionPane.PLAIN_MESSAGE, null, opciones, opciones[0]);
 
@@ -87,27 +87,27 @@ public class MenuPrincipal {
                 case '1' -> {
                     String path = exportService.exportarHabitaciones();
                     JOptionPane.showMessageDialog(null,
-                            "✅ Exportado: " + path,
+                            "Exportado: " + path,
                             "Exportación exitosa", JOptionPane.INFORMATION_MESSAGE);
                 }
                 case '2' -> {
                     String path = exportService.exportarReservasActivas();
                     JOptionPane.showMessageDialog(null,
-                            "✅ Exportado: " + path,
+                            "Exportado: " + path,
                             "Exportación exitosa", JOptionPane.INFORMATION_MESSAGE);
                 }
                 case '3' -> {
                     String p1 = exportService.exportarHabitaciones();
                     String p2 = exportService.exportarReservasActivas();
                     JOptionPane.showMessageDialog(null,
-                            "✅ Exportaciones completadas:\n  - " + p1 + "\n  - " + p2,
+                            "Exportaciones completadas:\n  - " + p1 + "\n  - " + p2,
                             "Exportación exitosa", JOptionPane.INFORMATION_MESSAGE);
                 }
             }
         } catch (RuntimeException e) {
             logger.error("MenuPrincipal.exportar", e.getMessage());
             JOptionPane.showMessageDialog(null,
-                    "❌ Error en exportación: " + e.getMessage(),
+                    "Error en exportación: " + e.getMessage(),
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }

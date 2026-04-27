@@ -1,0 +1,22 @@
+
+# HotelNova configuration (example)
+#
+# Copy this file to `config.properties` (kept out of git by .gitignore)
+# OR prefer environment variables for secrets:
+#   HOTELNOVA_DB_URL, HOTELNOVA_DB_USER, HOTELNOVA_DB_PASSWORD
+#
+
+# Database
+db.url=jdbc:postgresql://db.gonruweinqixlanufmhz.supabase.co:5432/postgres?sslmode=require
+db.user=postgres
+db.password=YOUR_PASSWORD_HERE
+
+# Business parameters
+horaCheckIn=15
+horaCheckOut=12
+iva=0.19
+
+# Paths
+export.dir=exports/
+log.file=app.log
+

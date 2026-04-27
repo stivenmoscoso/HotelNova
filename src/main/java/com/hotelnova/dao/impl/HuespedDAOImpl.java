@@ -30,7 +30,7 @@ public class HuespedDAOImpl implements HuespedDAO {
 
     @Override
     public Huesped save(Huesped h) {
-        // ✅ RETURNING id para PostgreSQL
+        // RETURNING id para PostgreSQL
         String sql = """
                 INSERT INTO huespedes
                     (nombre, apellido, email, telefono, documento, is_activo)

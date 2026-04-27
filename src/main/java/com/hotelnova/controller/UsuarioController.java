@@ -21,7 +21,7 @@ public class UsuarioController {
         // Solo ADMIN puede gestionar usuarios
         if (usuarioActual.getRol() != RolUsuario.ADMIN) {
             JOptionPane.showMessageDialog(null,
-                    "⛔ Acceso denegado. Solo administradores pueden gestionar usuarios.",
+                    "Acceso denegado. Solo administradores pueden gestionar usuarios.",
                     "Sin permisos", JOptionPane.WARNING_MESSAGE);
             return;
         }
@@ -76,20 +76,20 @@ public class UsuarioController {
 
             if (username.isEmpty() || password.isEmpty()) {
                 JOptionPane.showMessageDialog(null,
-                        "⚠️ Username y contraseña son obligatorios.",
+                        "Username y contraseña son obligatorios.",
                         "Validación", JOptionPane.WARNING_MESSAGE);
                 return;
             }
 
             Usuario u = service.crearUsuario(username, password, rol);
             JOptionPane.showMessageDialog(null,
-                    "✅ Usuario '" + username + "' creado (ID: " + u.getId() + ")",
+                    "Usuario '" + username + "' creado (ID: " + u.getId() + ")",
                     "Éxito", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (HotelNovaException e) {
             logger.error("UsuarioController.crear", e.getMessage());
             JOptionPane.showMessageDialog(null,
-                    "❌ " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+                    "" + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -97,7 +97,7 @@ public class UsuarioController {
         List<Usuario> lista = service.listarTodos();
         JOptionPane.showMessageDialog(null,
                 new JTextArea(TableHelper.usuariosTabla(lista)),
-                "📋 Usuarios del Sistema",
+                "Usuarios del Sistema",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -109,7 +109,7 @@ public class UsuarioController {
 
             Optional<Usuario> opt = service.buscarPorId(id);
             if (opt.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "❌ Usuario no encontrado.",
+                JOptionPane.showMessageDialog(null, "Usuario no encontrado.",
                         "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -122,7 +122,7 @@ public class UsuarioController {
 
             String newPass = new String(passField.getPassword());
             if (newPass.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "⚠️ La contraseña no puede estar vacía.",
+                JOptionPane.showMessageDialog(null, "La contraseña no puede estar vacía.",
                         "Validación", JOptionPane.WARNING_MESSAGE);
                 return;
             }
@@ -132,11 +132,11 @@ public class UsuarioController {
             service.actualizarUsuario(u);
 
             JOptionPane.showMessageDialog(null,
-                    "✅ Contraseña actualizada correctamente.",
+                    "Contraseña actualizada correctamente.",
                     "Éxito", JOptionPane.INFORMATION_MESSAGE);
 
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -149,7 +149,7 @@ public class UsuarioController {
 
             Optional<Usuario> opt = service.buscarPorId(id);
             if (opt.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "❌ Usuario no encontrado.",
+                JOptionPane.showMessageDialog(null, "Usuario no encontrado.",
                         "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
@@ -159,11 +159,11 @@ public class UsuarioController {
             service.toggleActivo(id, nuevo);
 
             JOptionPane.showMessageDialog(null,
-                    "✅ Usuario '" + u.getUsername() + "' ahora está " +
+                    "Usuario '" + u.getUsername() + "' ahora está " +
                     (nuevo ? "[ACTIVO]" : "[INACTIVO]"),
                     "Actualizado", JOptionPane.INFORMATION_MESSAGE);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -175,17 +175,17 @@ public class UsuarioController {
             Long id = Long.parseLong(idStr.trim());
 
             int confirm = JOptionPane.showConfirmDialog(null,
-                    "⚠️ ¿Confirma eliminar el usuario con ID " + id + "?",
+                    "¿Confirma eliminar el usuario con ID " + id + "?",
                     "Confirmar eliminación", JOptionPane.YES_NO_OPTION);
             if (confirm != JOptionPane.YES_OPTION) return;
 
             if (service.eliminar(id)) {
                 JOptionPane.showMessageDialog(null,
-                        "✅ Usuario eliminado.",
+                        "Usuario eliminado.",
                         "Éxito", JOptionPane.INFORMATION_MESSAGE);
             }
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }

@@ -1,0 +1,23 @@
+# Build outputs
+target/
+
+# Logs
+*.log
+app.log
+
+# IDE
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local configuration 
+src/main/resources/config.properties
+
+# Environment files (do not commit secrets)
+.env
+
+# Local exports
+exports/

@@ -28,7 +28,7 @@ public class AuthController {
 
             int resultado = JOptionPane.showConfirmDialog(
                     null, panel,
-                    "🏨 HotelNova - Iniciar Sesión",
+                    "HotelNova - Iniciar Sesión",
                     JOptionPane.OK_CANCEL_OPTION,
                     JOptionPane.PLAIN_MESSAGE
             );
@@ -42,7 +42,7 @@ public class AuthController {
 
             if (username.isEmpty() || password.isEmpty()) {
                 JOptionPane.showMessageDialog(null,
-                        "⚠️ Usuario y contraseña son obligatorios.",
+                        "Usuario y contraseña son obligatorios.",
                         "Advertencia", JOptionPane.WARNING_MESSAGE);
                 continue;
             }
@@ -52,12 +52,12 @@ public class AuthController {
                 logger.httpLog("POST", "/auth/login", 200,
                                "Login exitoso: " + username);
                 JOptionPane.showMessageDialog(null,
-                        "✅ Bienvenido, " + username + "!\nRol: " + usuario.get().getRol(),
+                        "Bienvenido, " + username + "!\nRol: " + usuario.get().getRol(),
                         "Acceso concedido", JOptionPane.INFORMATION_MESSAGE);
                 return usuario;
             } else {
                 JOptionPane.showMessageDialog(null,
-                        "❌ Credenciales incorrectas. Intento " + (intentos + 1) + " de 3.",
+                        "Credenciales incorrectas. Intento " + (intentos + 1) + " de 3.",
                         "Error de autenticación", JOptionPane.ERROR_MESSAGE);
             }
         }

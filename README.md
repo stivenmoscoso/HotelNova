@@ -1,256 +1,145 @@
 # HotelNova
 
-HotelNova is a simple hotel management system built with Java (Swing UI) and PostgreSQL. It includes modules for:
+HotelNova is a desktop hotel management system built with Java (Swing) and PostgreSQL/Supabase. It provides modules for Rooms, Guests, Reservations (check-in/check-out), Users (roles), and CSV exports.
 
-- Rooms (Habitaciones)
-- Guests (Huespedes)
-- Reservations (Reservas) with check-in / check-out flow
-- Users (Usuarios) with roles (ADMIN / RECEPCIONISTA)
-- CSV exports (rooms and active reservations)
+## Overview
 
-The project uses a classic layered structure (`controller` → `service` → `dao`) and connects to PostgreSQL via JDBC.
-
-## System Overview
-
-- **UI:** Java Swing (`JOptionPane`) menus and forms.
-- **Business logic:** Services validate rules (availability, active status, date validation, overlapping reservations, checkout cost with IVA).
-- **Persistence:** DAO implementations using JDBC and PostgreSQL native `ENUM` types.
-- **Logging:** Java `Logger` to console + file (configured in `config.properties`).
-- **Database:** `schema.sql` creates tables, enums, indexes, and a default admin user.
+- UI: Java Swing (JOptionPane)
+- Business layer: `service` (validation, rules, calculations)
+- Persistence: `dao` + `dao/impl` (JDBC)
+- Configuration: environment variables (recommended) or `config.properties` (local-only)
+- Database: `schema.sql` creates tables, enums and indexes
 
 ## Prerequisites
 
-- **Java:** JDK 17 (the project is configured to compile with Java 17).
-- **Maven:** 3.8+ recommended.
-- **Database:** PostgreSQL ( Supabase).
-  - The schema uses PostgreSQL native `ENUM` types, so a PostgreSQL-compatible database is required.
+- Java: JDK 17
+- Maven: 3.8+
+- Database: PostgreSQL (local) or Supabase (hosted PostgreSQL)
 
-## Configuration
+## Project Structure
 
-The application reads configuration from:
-
-- `src/main/resources/config.properties`
-
-Required properties:
-
-- `db.url` (JDBC URL)
-- `db.user`
-- `db.password`
-- `iva` (e.g., `0.19`)
-
-Optional properties:
-
-- `horaCheckIn` (default `15`)
-- `horaCheckOut` (default `12`)
-- `export.dir` (default `exports/`)
-- `log.file` (default `app.log`)
-
-Example (edit the password before running):
-
-```properties
-db.url=jdbc:postgresql://<host>:5432/postgres?sslmode=require
-db.user=postgres
-db.password=YOUR_PASSWORD_HERE
-iva=0.19
-export.dir=exports/
-log.file=app.log
+```text
+hotelnova/
+|
+|-- pom.xml                         # Maven build (deps/plugins)
+|-- schema.sql                      # PostgreSQL schema + seed data (admin)
+|-- README.md                       # Project docs
+|-- .gitignore                      # Ignores target/, logs, .env, config.properties, etc.
+|-- .env.example                    # Environment template (no real secrets)
+|-- .env                            # Local environment (do not commit)
+|
+|-- scripts/
+|   |-- run.sh                      # Run tests + app (Linux/macOS) with a clean env
+|   `-- run.ps1                     # Run tests + app (Windows PowerShell)
+|
+|-- pgn/                            # Diagrams and screenshots
+|   |-- Class Diagram.png
+|   |-- Use Case Diagram.png
+|   `-- Captura desde 2026-04-27 11-19-40.png ...
+|
+|-- exports/                        # CSV exports (generated at runtime)
+`-- src/
+    |-- main/
+    |   |-- java/com/hotelnova/      # Source code
+    |   `-- resources/              # Resources (config templates)
+    `-- test/
+        |-- java/                   # Unit tests
+        `-- resources/              # Test resources (Mockito config)
 ```
 
-## Step-by-Step Setup (Any Machine)
+## Configuration (Recommended: .env)
 
-Follow these steps in order. When done, you will be able to run the Swing desktop app.
+This repo includes:
 
-### 1) Install prerequisites
+- `.env.example` (template)
+- `scripts/run.sh` (Linux/macOS)
+- `scripts/run.ps1` (Windows PowerShell)
 
-1. Install **JDK 17**.
-2. Install **Maven**.
-3. Install **PostgreSQL** (local) OR have a hosted PostgreSQL database ready (e.g., Supabase).
+### Step by step
 
-Verify versions:
+1. Create your local `.env`:
 
 ```bash
-java -version
-mvn -version
+cp .env.example .env
 ```
 
-### 2) Get the project
+2. Edit `.env` and set:
 
-If you already have the project folder, skip this step. Otherwise, download or clone it and open a terminal in the project root (where `pom.xml` is located).
+- `HOTELNOVA_DB_URL`
+- `HOTELNOVA_DB_USER`
+- `HOTELNOVA_DB_PASSWORD`
 
-### 3) Create the database and load the schema
+### Supabase note (pooler)
 
-This project ships a PostgreSQL schema at:
+On some networks, `db.<project_ref>.supabase.co` may resolve to IPv6 only. If your network does not have IPv6 connectivity, use Supabase **Connection Pooling (Transaction mode)**:
 
-- `schema.sql`
+```properties
+HOTELNOVA_DB_URL=jdbc:postgresql://aws-1-<region>.pooler.supabase.com:6543/postgres?sslmode=require
+HOTELNOVA_DB_USER=postgres.<project_ref>
+HOTELNOVA_DB_PASSWORD=YOUR_PASSWORD_HERE
+```
 
-Pick one of the following options.
+Get the exact values from: Supabase Dashboard -> Project Settings -> Database -> Connection pooling (Transaction mode).
 
-#### Option A: Local PostgreSQL (recommended)
+## Database Setup
 
-1. Start PostgreSQL.
-2. Create a database (example: `hotelnova`).
+Supabase:
 
-Using `psql`:
+1. Open Supabase SQL Editor
+2. Run `schema.sql`
+
+Local PostgreSQL:
 
 ```bash
 psql -U postgres -c "CREATE DATABASE hotelnova;"
-```
-
-3. Load the schema into the database:
-
-```bash
 psql -U postgres -d hotelnova -f schema.sql
 ```
 
-If you are prompted for a password, enter your PostgreSQL password.
+## Run
 
-#### Option B: Supabase / hosted PostgreSQL
-
-1. Create (or open) your Supabase project.
-2. Go to **SQL Editor** and run the contents of `schema.sql`.
-3. Collect your connection parameters:
-   - Host, Port, Database name
-   - Username, Password
-   - SSL requirement (often required for hosted DBs)
-
-### 4) Configure the application (`config.properties`)
-
-Open and edit:
-
-- `src/main/resources/config.properties`
-
-Set at least:
-
-- `db.url`
-- `db.user`
-- `db.password`
-- `iva`
-
-#### Example A: Local PostgreSQL
-
-```properties
-db.url=jdbc:postgresql://localhost:5432/hotelnova
-db.user=postgres
-db.password=YOUR_LOCAL_DB_PASSWORD
-iva=0.19
-export.dir=exports/
-log.file=app.log
-```
-
-#### Example B: Supabase / hosted PostgreSQL (SSL)
-
-```properties
-db.url=jdbc:postgresql://<YOUR_HOST>:5432/postgres?sslmode=require
-db.user=postgres
-db.password=YOUR_DB_PASSWORD
-iva=0.19
-export.dir=exports/
-log.file=app.log
-```
-
-Notes:
-
-- `db.driver` is present in the file, but the code loads the driver automatically. You can keep it as-is.
-- `export.dir` is where CSV files are written (created automatically if missing).
-- `log.file` is the local log file name.
-
-### 5) Build and run tests
-
-From the project root:
+### Tests
 
 ```bash
 mvn test
 ```
 
-You should see tests passing. If Maven fails to download dependencies, ensure you have internet access or a configured Maven proxy.
+### Start the application
 
-### 6) Run the application
-
-The entry point is:
-
-- `src/main/java/com/hotelnova/Main.java`
-
-Pick one:
-
-#### Option A: Run from an IDE (easiest)
-
-1. Import the project as a Maven project.
-2. Locate `com.hotelnova.Main`.
-3. Click **Run**.
-
-#### Option B: Run with Maven
-
-This uses the Maven Exec plugin (Maven may download it the first time):
+Linux/macOS:
 
 ```bash
-mvn -Dexec.mainClass=com.hotelnova.Main exec:java
+bash scripts/run.sh
 ```
 
-### 7) First login
+Windows PowerShell:
 
-The schema creates a default admin user:
-
-- Username: `admin`
-- Password: `admin123`
-
-After logging in, use the menu to manage rooms, guests, reservations, users, and exports.
-
-## Troubleshooting
-
-- **"No se pudo conectar a la base de datos" at startup**
-  - Re-check `db.url`, `db.user`, `db.password` in `src/main/resources/config.properties`.
-  - Confirm the database is reachable from your machine (network/Firewall).
-  - For hosted DBs, ensure SSL settings are correct (e.g., `sslmode=require`).
-- **Schema errors related to ENUM types**
-  - Make sure you are running PostgreSQL and executed `schema.sql` fully.
-- **Exports not created**
-  - Check `export.dir` and file permissions in your working directory.
-
-## Database Setup (Details)
-
-1. Create a PostgreSQL database (or use your hosted instance).
-2. Run the schema file:
-   - `schema.sql`
-
-This will create:
-
-- PostgreSQL `ENUM` types (`estado_habitacion`, `tipo_habitacion`, `rol_usuario`, `estado_reserva`)
-- Tables (`habitaciones`, `huespedes`, `usuarios`, `reservas`)
-- Indexes for common queries
-- A default admin user:
-  - Username: `admin`
-
-## Build and Run
-
-### 1) Run tests
-
-```bash
-mvn test
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/run.ps1
 ```
 
-### 2) Run the application
+### Class Diagram
 
-This is a Swing desktop application. The entry point is:
+![Class Diagram](pgn/Class%20Diagram.png)
 
-- `src/main/java/com/hotelnova/Main.java`
+### Use Case Diagram
 
-Recommended ways to run:
+![Use Case Diagram](pgn/Use%20Case%20Diagram.png)
 
-- From your IDE: run `com.hotelnova.Main`.
-- From Maven (downloads the Exec plugin if needed):
+## Screenshots
 
-```bash
-mvn -Dexec.mainClass=com.hotelnova.Main exec:java
-```
+These screenshots live under `pgn/`. Filenames contain spaces, so they are encoded with `%20`:
 
-On startup the app will test the DB connection. If it fails, verify:
+![Login](pgn/Captura%20desde%202026-04-27%2011-19-40.png)
 
-- `config.properties` values
-- network access (if using Supabase/remote DB)
-- that your database is running and reachable
+![Main Menu](pgn/Captura%20desde%202026-04-27%2011-20-13.png)
 
-## Class Diagram
-![alt text](image.png)
+![Reservations](pgn/Captura%20desde%202026-04-27%2011-21-38.png)
 
-## Use Case Diagram
-![alt text](image.png)
+
+## Author / Coder
+
+- Name: Stiven Moscoso
+- Clan: Hamilton
+- Email: stivencolombia@gmail.com
+- ID: 1037390621
+

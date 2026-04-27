@@ -38,7 +38,7 @@ public class HabitacionDAOImpl implements HabitacionDAO {
 
     @Override
     public Habitacion save(Habitacion h) {
-        // ✅ PostgreSQL: cast explícito con ::tipo_habitacion y ::estado_habitacion
+        //PostgreSQL: cast explícito con ::tipo_habitacion y ::estado_habitacion
         String sql = """
                 INSERT INTO habitaciones
                     (numero, tipo, capacidad, precio_por_noche, estado, is_activa)
@@ -56,7 +56,7 @@ public class HabitacionDAOImpl implements HabitacionDAO {
             ps.setString(5, h.getEstado().name());
             ps.setBoolean(6, h.isActiva());
 
-            // ✅ PostgreSQL usa RETURNING en lugar de getGeneratedKeys separado
+            // PostgreSQL usa RETURNING en lugar de getGeneratedKeys separado
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) h.setId(rs.getLong("id"));
             }
@@ -120,7 +120,7 @@ public class HabitacionDAOImpl implements HabitacionDAO {
 
     @Override
     public List<Habitacion> findByTipo(TipoHabitacion tipo) {
-        // ✅ Cast explícito al tipo ENUM de PostgreSQL
+        // Cast explícito al tipo ENUM de PostgreSQL
         String sql = "SELECT * FROM habitaciones WHERE tipo = ?::tipo_habitacion ORDER BY numero";
         List<Habitacion> lista = new ArrayList<>();
         try (Connection conn = DatabaseConnection.getInstance().getConnection();

@@ -23,7 +23,7 @@ public class HuespedService {
     }
 
     public Huesped registrarHuesped(Huesped huesped) {
-        logger.info("HuespedService.registrar", "Doc: " + huesped.getDocumento());
+        logger.info("HuespedService.registrar", "Documento: " + huesped.getDocumento());
 
         if (huespedDAO.findByDocumento(huesped.getDocumento()).isPresent()) {
             throw new HotelNovaException("HUE-002",

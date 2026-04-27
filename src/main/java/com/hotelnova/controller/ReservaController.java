@@ -31,7 +31,7 @@ public class ReservaController {
 
         while (true) {
             String sel = (String) JOptionPane.showInputDialog(null,
-                    "📅 Módulo de Reservas",
+                    "Módulo de Reservas",
                     "HotelNova - Reservas",
                     JOptionPane.PLAIN_MESSAGE, null, opciones, opciones[0]);
 
@@ -76,7 +76,7 @@ public class ReservaController {
                     habId, hueId, checkin, checkout);
 
             JOptionPane.showMessageDialog(null,
-                    String.format("✅ Check-in realizado exitosamente!\n" +
+                    String.format("Check-in realizado exitosamente!\n" +
                                   "   Reserva ID: %d\n" +
                                   "   Habitación: %d\n" +
                                   "   Huésped: %d\n" +
@@ -88,11 +88,11 @@ public class ReservaController {
         } catch (HotelNovaException e) {
             logger.error("ReservaController.checkin", e.getMessage());
             JOptionPane.showMessageDialog(null,
-                    "❌ " + e.getMessage(), "Error de Reserva",
+                    "" + e.getMessage(), "Error de Reserva",
                     JOptionPane.ERROR_MESSAGE);
         } catch (NumberFormatException | DateTimeParseException e) {
             JOptionPane.showMessageDialog(null,
-                    "❌ Datos inválidos. Verifique IDs y formato de fechas (yyyy-MM-dd).",
+                    "Datos inválidos. Verifique IDs y formato de fechas (yyyy-MM-dd).",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -107,7 +107,7 @@ public class ReservaController {
             BigDecimal total = reservaService.realizarCheckout(reservaId);
 
             JOptionPane.showMessageDialog(null,
-                    String.format("✅ Check-out realizado!\n" +
+                    String.format("Check-out realizado!\n" +
                                   "   Reserva ID: %d\n" +
                                   "   💰 Total a pagar: $%s (IVA incluido)",
                             reservaId, total.toPlainString()),
@@ -119,7 +119,7 @@ public class ReservaController {
                     "❌ " + e.getMessage(), "Error de Checkout",
                     JOptionPane.ERROR_MESSAGE);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
@@ -128,7 +128,7 @@ public class ReservaController {
         List<Reserva> lista = reservaService.listarTodas();
         JOptionPane.showMessageDialog(null,
                 new JTextArea(TableHelper.reservasTabla(lista)),
-                "📋 Todas las Reservas (" + lista.size() + ")",
+                "Todas las Reservas (" + lista.size() + ")",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -136,7 +136,7 @@ public class ReservaController {
         List<Reserva> lista = reservaService.listarActivas();
         JOptionPane.showMessageDialog(null,
                 new JTextArea(TableHelper.reservasTabla(lista)),
-                "📋 Reservas Activas (" + lista.size() + ")",
+                "Reservas Activas (" + lista.size() + ")",
                 JOptionPane.INFORMATION_MESSAGE);
     }
 
@@ -148,10 +148,10 @@ public class ReservaController {
             List<Reserva> lista = reservaService.listarPorHuesped(huespedId);
             JOptionPane.showMessageDialog(null,
                     new JTextArea(TableHelper.reservasTabla(lista)),
-                    "📋 Reservas del Huésped " + huespedId,
+                    "Reservas del Huésped " + huespedId,
                     JOptionPane.INFORMATION_MESSAGE);
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "❌ ID inválido.",
+            JOptionPane.showMessageDialog(null, "ID inválido.",
                     "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
