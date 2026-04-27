@@ -1,0 +1,34 @@
+Apr 27, 2026 8:44:24 AM com.hotelnova.util.AppLogger info
+INFO: [HuespedService.registrar] Doc: 98765432
+Apr 27, 2026 8:44:24 AM com.hotelnova.util.AppLogger info
+INFO: [HuespedService.registrar] Doc: 11111111
+Apr 27, 2026 8:44:24 AM com.hotelnova.util.AppLogger info
+INFO: [HabitacionService.registrar] Número: 101
+Apr 27, 2026 8:44:24 AM com.hotelnova.util.AppLogger info
+INFO: [HabitacionService.registrar] Número: 101
+Apr 27, 2026 8:45:24 AM com.hotelnova.util.AppLogger info
+INFO: [HuespedService.registrar] Doc: 98765432
+Apr 27, 2026 8:45:24 AM com.hotelnova.util.AppLogger info
+INFO: [HuespedService.registrar] Doc: 11111111
+Apr 27, 2026 8:45:24 AM com.hotelnova.util.AppLogger info
+INFO: [HabitacionService.registrar] Número: 101
+Apr 27, 2026 8:45:24 AM com.hotelnova.util.AppLogger info
+INFO: [HabitacionService.registrar] Número: 101
+Apr 27, 2026 8:45:49 AM com.hotelnova.util.AppLogger info
+INFO: [HuespedService.registrar] Doc: 98765432
+Apr 27, 2026 8:45:49 AM com.hotelnova.util.AppLogger info
+INFO: [HuespedService.registrar] Doc: 11111111
+Apr 27, 2026 8:45:49 AM com.hotelnova.util.AppLogger info
+INFO: [HabitacionService.registrar] Número: 101
+Apr 27, 2026 8:45:49 AM com.hotelnova.util.AppLogger info
+INFO: [HabitacionService.registrar] Número: 101
+abr 27, 2026 9:10:55 A. M. com.hotelnova.util.AppLogger info
+INFORMACIÓN: [Main] === HotelNova Sistema Iniciado ===
+abr 27, 2026 9:10:56 A. M. com.hotelnova.util.AppLogger info
+INFORMACIÓN: [Main] Verificando conexión a Supabase...
+abr 27, 2026 9:10:56 A. M. com.hotelnova.util.AppLogger info
+INFORMACIÓN: [DatabaseConnection] Driver PostgreSQL cargado correctamente.
+abr 27, 2026 9:11:16 A. M. com.hotelnova.util.AppLogger error
+GRAVE: [DatabaseConnection.testConnection] ERROR - ❌ No se pudo conectar: El intento de conexión falló.
+abr 27, 2026 9:11:21 A. M. com.hotelnova.util.AppLogger error
+GRAVE: [Main] ERROR - Conexión a Supabase fallida. Aplicación terminada.
